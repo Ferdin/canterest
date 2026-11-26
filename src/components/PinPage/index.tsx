@@ -31,15 +31,6 @@ export default function PinPage() {
     }
     return (
         <div className="px-4 py-4">
-            <button
-                type="button"
-                onClick={goBack}
-                aria-label="Go back"
-                className="mb-4 rounded-full p-2 hover:bg-olive-100"
-            >
-                <ChevronLeft size={28} />
-            </button>
-
             <div className="flex flex-col gap-6 lg:flex-row lg:items-start">
                 {/* Expanded pin, top left */}
                 <section className="w-full shrink-0 lg:w-[55%]">
@@ -55,14 +46,22 @@ export default function PinPage() {
 
                     {pin && (
                         <PinBox selected>
-                            <article className="grid gap-6 p-2 md:grid-cols-2">
+                            <article className="flex flex-row">
+                                <button
+                                    type="button"
+                                    onClick={goBack}
+                                    aria-label="Go back"
+                                    className="mb-4 rounded-full p-2 hover:bg-olive-100"
+                                >
+                                    <ChevronLeft size={28} />
+                                </button>
                                 <img
                                     src={pin.media_url}
                                     alt={pin.alt_text || pin.title || ""}
                                     crossOrigin="anonymous"
-                                    className="w-full self-start rounded-2xl bg-gray-100"
+                                    className="w-[50%] self-start rounded-2xl bg-gray-100"
                                 />
-                                <div className="flex min-w-0 flex-col">
+                                <div className="flex w-full flex-col pl-2">
                                     <PinDetailsTopSection pinId={pin.id} />
                                     <PinDetails pinId={pin.id} />
                                 </div>

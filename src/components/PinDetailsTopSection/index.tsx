@@ -16,19 +16,18 @@ export default function PinDetailsTopSection({ pinId }: { pinId: PinOut["id"] })
     return (
         <div className="flex flex-row justify-between ">
             <div className="flex flex-row items-center gap-2">
-                <ArrowLeft/>
                 <button
                     type="button"
                     onClick={() => toggleLike({ pinId, liked: pin.liked_by_me })}
                     aria-pressed={pin.liked_by_me}
                     aria-label={pin.liked_by_me ? "Unlike" : "Like"}
-                    className="flex w-fit items-center gap-2 rounded-full py-1 hover:bg-olive-100"
+                    className="flex w-fit items-center gap-2 rounded-full py-1 pl-2 hover:bg-olive-100"
                 >
                     <Heart
                         size={20}
-                        className={pin.liked_by_me ? "fill-red-500 text-red-500" : "text-gray-700"}
+                        className={`${pin.liked_by_me ? "fill-red-500 text-red-500" : "text-gray-700"} `}
                     />
-                    <span className="text-sm font-medium">{pin.like_count}</span>
+                    <span className="text-sm font-medium pr-2">{pin.like_count}</span>
                 </button>
                 <MessageCircle size={20}/>
                 <Share size={20}/>
