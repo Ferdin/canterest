@@ -1,11 +1,10 @@
 import { useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
-import { Heart, SendHorizontal } from "lucide-react";
+import { SendHorizontal } from "lucide-react";
 import {
     useGetPinDetailQuery,
     useGetPinCommentsQuery,
     useAddCommentMutation,
-    useToggleLikeMutation,
     type PinOut,
     type PinUser,
 } from "../../features/pins/pinsApi";
@@ -31,7 +30,6 @@ function Avatar({ user, size = 32 }: { user: PinUser; size?: number }) {
 export default function PinDetails({ pinId }: { pinId: PinOut["id"] }) {
     const { data: pin, isLoading, isError } = useGetPinDetailQuery(pinId);
     const { data: comments = [], isLoading: commentsLoading } = useGetPinCommentsQuery(pinId);
-    const [toggleLike] = useToggleLikeMutation();
     const [addComment, { isLoading: posting }] = useAddCommentMutation();
 
     const [draft, setDraft] = useState("");
