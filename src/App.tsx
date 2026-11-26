@@ -15,6 +15,7 @@ import UserProfilePins from "./components/UserProfile/UserProfilePins";
 import UserProfileBoards from "./components/UserProfile/UserProfileBoards";
 import UserProfileCollages from "./components/UserProfile/UserProfileCollages";
 import CollageCreationTool from "./components/CollageCreationTool";
+import PinPage from "./components/PinPage";
 
 function App() {
   const dispatch = useAppDispatch();
@@ -49,6 +50,7 @@ function App() {
         <Route index element={<Board/>}/>
         <Route path="pin-creation-tool" element={<PinCreationTool/>} />
         <Route path="collage-creation-tool" element={<CollageCreationTool/>} />
+        <Route path="pin/:pinId" element={<PinPage/>}/>
         <Route path=":username" element={<UserProfile/>}>
           <Route index element={<UserProfilePins/>}/>
           <Route path="boards" element={<UserProfileBoards/>}/>

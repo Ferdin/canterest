@@ -74,21 +74,6 @@ export default function PinDetails({ pinId }: { pinId: PinOut["id"] }) {
                 </div>
             )}
 
-            {/* Likes */}
-            <button
-                type="button"
-                onClick={() => toggleLike({ pinId, liked: pin.liked_by_me })}
-                aria-pressed={pin.liked_by_me}
-                aria-label={pin.liked_by_me ? "Unlike" : "Like"}
-                className="flex w-fit items-center gap-2 rounded-full px-2 py-1 hover:bg-olive-100"
-            >
-                <Heart
-                    size={20}
-                    className={pin.liked_by_me ? "fill-red-500 text-red-500" : "text-gray-700"}
-                />
-                <span className="text-sm font-medium">{pin.like_count}</span>
-            </button>
-
             {/* Comments */}
             <div className="flex flex-col gap-2">
                 <span className="text-sm font-semibold">
