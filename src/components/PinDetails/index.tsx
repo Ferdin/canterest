@@ -103,7 +103,7 @@ export function CommentList({ comments }: { comments: CommentOut[] }) {
                 <li key={comment.id} className="flex gap-3">
                     <Avatar user={comment.author} size={32} />
                     <div className="min-w-0">
-                        <p className="text-sm break-words">
+                        <p className="text-sm wrap-break-word">
                             <Link to={`/${comment.author.username}`} className="mr-1 font-semibold hover:underline">
                                 {comment.author.username}
                             </Link>

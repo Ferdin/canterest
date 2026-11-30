@@ -1,8 +1,7 @@
-import { ChevronDown, Ellipsis, Heart, MessageCircle, Share } from "lucide-react";
-import { useGetPinDetailQuery, useToggleLikeMutation, type PinOut } from "../../features/pins/pinsApi";
+import { ChevronDown} from "lucide-react";
+import { useGetPinDetailQuery, type PinOut } from "../../features/pins/pinsApi";
 
 export default function PinDetailsTopSection({ pinId }: { pinId: PinOut["id"] }) {
-    const [toggleLike] = useToggleLikeMutation();
     const { data: pin, isLoading, isError } = useGetPinDetailQuery(pinId);
 
     if (isLoading) {
