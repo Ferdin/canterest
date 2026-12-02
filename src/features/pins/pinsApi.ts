@@ -48,6 +48,8 @@ export type CommentOut = {
     author: PinUser;
 }
 
+export type PinSave = { board_id: number | null };
+
 export const pinsApi = createApi({
     reducerPath: "pinsApi",
     baseQuery: fetchBaseQuery({
@@ -58,7 +60,7 @@ export const pinsApi = createApi({
             return headers;
         },
     }),
-    tagTypes:["Pin", "PinDetail", "Comment"],
+    tagTypes:["Pin", "PinDetail", "Comment", "PinSave"],
     endpoints: (builder) => ({
         uploadMedia: builder.mutation<UploadResponse, FormData>({
             query: (formData) => ({
@@ -82,6 +84,28 @@ export const pinsApi = createApi({
         getPinsByUsername: builder.query<PinOut[], string> ({
             query: (username) => `/pins?username=${username}`,
             providesTags: ["Pin"],
+        }),
+        getPinSaves: builder.query<PinSave[], PinOut["id"]>({
+            query: (pinId) => `/pins/${pinId}/saves`,
+            providesTags: (_result, _error, pinId) => [{ type: "PinSave", id: pinId }],
+        }),
+
+        savePin: builder.mutation<PinSave, { pinId: PinOut["id"]; boardId: number | null }>({
+            query: ({ pinId, boardId }) => ({
+                url: `/pins/${pinId}/saves`,
+                method: "POST",
+                body: { board_id: boardId },
+            }),
+            invalidatesTags: (_result, _error, { pinId }) => [{ type: "PinSave", id: pinId }],
+        }),
+
+        unsavePin: builder.mutation<void, { pinId: PinOut["id"]; boardId: number | null }>({
+            query: ({ pinId, boardId }) => ({
+                url: `/pins/${pinId}/saves`,
+                method: "DELETE",
+                params: boardId === null ? undefined : { board_id: boardId },
+            }),
+            invalidatesTags: (_result, _error, { pinId }) => [{ type: "PinSave", id: pinId }],
         }),
         // add PATCH mutation + a way to query drafts
         updatePin: builder.mutation<PinOut, { id: number; updates: Partial<PinCreate> }>({
@@ -149,4 +173,7 @@ export const {
     useGetPinCommentsQuery,
     useAddCommentMutation,
     useToggleLikeMutation,
+    useGetPinSavesQuery,
+    useSavePinMutation,
+    useUnsavePinMutation,
 } = pinsApi;
