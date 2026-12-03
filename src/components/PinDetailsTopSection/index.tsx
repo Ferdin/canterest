@@ -1,5 +1,6 @@
 import { ChevronDown} from "lucide-react";
 import { useGetPinDetailQuery, type PinOut } from "../../features/pins/pinsApi";
+import SaveToBoard from "./SaveToBoard";
 
 export default function PinDetailsTopSection({ pinId }: { pinId: PinOut["id"] }) {
     const { data: pin, isLoading, isError } = useGetPinDetailQuery(pinId);
@@ -15,13 +16,7 @@ export default function PinDetailsTopSection({ pinId }: { pinId: PinOut["id"] })
     return (
         <div className="flex flex-row justify-between ">
             <div className="flex flex-row items-center gap-2">
-                <button className="flex flex-row gap-2 items-center px-2 py-2 pl-3 bg-olive-300 rounded-xl">
-                    Profile
-                    <ChevronDown size={20}/>
-                </button>
-                <button className="px-4 py-2 bg-red-500 text-white rounded-xl">
-                    Save
-                </button>
+                <SaveToBoard pinId={pinId} />
             </div>
         </div>
     )

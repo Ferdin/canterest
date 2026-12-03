@@ -61,7 +61,7 @@ export default function SaveToBoard({ pinId }: { pinId: PinOut["id"] }) {
 
     const thumbnail = (option: BoardOption) =>
         option.cover ? (
-            <img src={option.cover} alt="" className="h-12 w-12 shrink-0 rounded-lg object-cover" />
+            <img src={option.cover} alt="" className="h-12 w-12 shrink-0 rounded-lg object-cover" crossOrigin="anonymous"/>
         ) : (
             <span
                 className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-lg text-sm font-semibold ${
