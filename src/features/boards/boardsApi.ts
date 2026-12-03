@@ -29,6 +29,18 @@ export const boardsApi = createApi({
         getBoardsByUsername: builder.query<Board[], string>({
             query: (username) => `/boards?username=${username}`,
             providesTags: ["Board"],
+        }),
+        updateBoard: builder.mutation<
+            Board,
+            { id: Board["id"]; name?: string; description?: string | null; is_secret?: boolean }
+        >({
+            query: ({ id, ...patch }) => ({ url: `/boards/${id}`, method: "PATCH", body: patch }),
+            invalidatesTags: ["Board"],
+        }),
+
+        deleteBoard: builder.mutation<void, Board["id"]>({
+            query: (id) => ({ url: `/boards/${id}`, method: "DELETE" }),
+            invalidatesTags: ["Board"],
         })
     }),
 });
@@ -37,4 +49,6 @@ export const {
     useCreateBoardMutation, 
     useGetMyBoardsQuery,
     useGetBoardsByUsernameQuery,
+    useDeleteBoardMutation,
+    useUpdateBoardMutation
 } = boardsApi;

@@ -5,6 +5,7 @@ export interface Board {
     is_secret: boolean;
     owner_id: number;
     cover_image_url: string | null;
+    cover_images: string[];
 }
 
 export interface BoardCreate {
