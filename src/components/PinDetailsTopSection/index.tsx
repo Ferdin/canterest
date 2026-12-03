@@ -1,4 +1,3 @@
-import { ChevronDown} from "lucide-react";
 import { useGetPinDetailQuery, type PinOut } from "../../features/pins/pinsApi";
 import SaveToBoard from "./SaveToBoard";
 
